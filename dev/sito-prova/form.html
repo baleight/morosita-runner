@@ -1,0 +1,573 @@
+
+
+
+
+   
+   
+   
+   
+   
+    
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<html>
+
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+	<link href="css/sinergia.css" rel="stylesheet" type="text/css" />
+	<script src="script/general.js"></script>
+	<script src="script/hilightfocus.js"></script>
+	<script src="script/inputdata.js"></script>
+	<script src="script/inputimporto.js"></script>
+	<script src="script/inputpercentuale.js"></script>
+	<script src="script/inputnumber.js"></script>
+	<script src="script/inputtext.js"></script>
+	<script src="script/keypress.js"></script>
+	<script src="script/abilitaCampo.js"></script>
+	<script src="script/submitForm.js"></script>
+	<script src="script/back.js"></script>
+	<script src="script/messaggi.js"></script>
+	<script src="script/menu.js"></script>
+	<script src="script/comuni.js"></script>	
+	<script src="script/inputAlphabetic.js"></script>
+	<script src="script/capHandler.js"></script>
+	<script src="script/utils.js"></script>
+	<script type="text/javascript" src="script/aa.js"></script>
+	<script type="text/javascript" src="script/prototype.js"></script>
+	<script type="text/javascript">
+    var filtroInvioFlussi =
+        true;
+</script>
+	
+	<script src="script/rimowebStipendi.js?ver=1789131058967"></script>
+	
+	<script src="script/jquery/jquery.js"></script>
+	<script src="script/jquery/loadingoverlay.js"></script>
+	
+	<script type="text/javascript">
+	
+	var $jQueryRimo = jQuery.noConflict();
+	
+	</script>
+	
+    <title>Rilevazione Morosita</title>
+        
+</head>
+
+
+<body>
+	<div>
+
+
+
+
+<table class="tableMAIN">
+  <tr> 
+    <td width="1%"><img src="../../loghi/logo_32x27.gif"  /></td>
+    <td width="98%">
+    
+    	PRTDNL007
+
+	    
+	    		
+	    		
+	    		
+	    		
+	    			&nbsp;-&nbsp;ENTE DI PROVA&nbsp;
+	    		
+	    
+	    
+	    
+	 
+    </td>
+    <td  width="*" align="right"><a href="/MorosiWeb/help/help.html" target="_blank"><img src="img/help.gif" width="26" height="22" border="0" /></a></td>
+  </tr>
+</table>
+
+
+
+
+
+</div>
+	<table  class="table100" border="0">
+		<tr>
+			<td width="22%" valign="top">
+				
+
+
+<script type="text/javascript">
+<!--
+	function disconetti() {
+		window.close();
+	}
+//-->
+</script>
+
+<style>
+.tooltip {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+.info-icon {
+  display: inline-block;
+  width: 16px;              /* più grande */
+  height: 16px;             /* più grande */
+  border-radius: 50%;
+  background: #788BFD;
+  border: 3px solid inherit; /* bordo più spesso */
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  font-size: 13px;           /* più grande */
+  line-height: 15px;         /* per centrare la "i" */
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 6px;
+  margin-bottom: 1px;
+  user-select: none;
+}
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 260px;
+  background-color: #f9f9f9;
+  color: #333;
+  text-align: left;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  position: absolute;
+  z-index: 10;
+  left: 130%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  white-space: normal;
+}
+.tooltip:hover .tooltiptext,
+.tooltip:focus-within .tooltiptext {
+  visibility: visible;
+}
+</style>
+
+
+<form name="menuForm" method="post" action="/MorosiWeb/menuAction.do">
+	<div id="menu">
+		<table id="tableMenu" border="0" cellpadding="0" cellspacing="0" style="min-width:200px;">
+			<tbody>
+				<tr>
+					<td><img src="./img/menu/menu_root.jpeg" width="30"
+						align="left" height="24"></td>
+				</tr>
+				<tr>
+					<td style="cursor: pointer;"><img
+						src="./img/menu/menu_tee.gif" align="left"> <img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						class="menu" href="#" onclick="javascript:disconetti();">Disconnessione</a></td>
+				</tr>
+				<tr>
+				    <td style="min-width:350px;">
+					    <img id="cornerMinus" src="./img/menu/menu_tee.gif" align="left" />
+					    <img id="folderOpen" src="./img/menu/menu_folder_open.gif" align="left" />
+					    <span style="vertical-align:middle;">
+					        Verifica Inadempienza 48-bis comma 1
+					    </span>
+					    <span class="tooltip">
+					        <span class="info-icon" tabindex="0">i</span>
+					        <span class="tooltiptext">
+					            <b>Verifica relativa al comma 1 dell&rsquo;art. 48-bis D.P.R. n. 602/1973</b>
+					            <br><br>
+					            Verifica dell&rsquo;eventuale inadempienza del beneficiario di <b>pagamenti, a qualunque titolo</b>, di importo superiore a 5.000 euro, <b>DIVERSI</b> da quelli dovuti a titolo di stipendio, salario o altre indennit&agrave; relative al rapporto di lavoro o di impiego, comprese quelle dovute a causa di licenziamento.
+					        </span>
+					    </span>
+					</td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						href="accessoAction.do" style="cursor: pointer;" class="menu">Verifica Puntuale</a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						class="menu" href="ricercaRichiesteAction.do"
+						style="cursor: pointer;">Gestione Richieste</a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_corner.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						class="menu" href="ricercaStampeMockAction.do"
+						style="cursor: pointer;">Stampe di Riepilogo</a></td>
+				</tr>
+				
+					<tr>
+						<td nowrap="nowrap"><img src="./img/menu/menu_bar.gif"
+							align="left"> <img src="./img/menu/menu_tee.gif"
+							align="left"> <img src="./img/menu/menu_folder_open.gif"
+							align="left"> Verifica Massiva</td>
+					</tr>
+					<tr>
+						<td><img src="./img/menu/menu_bar.gif" align="left"><img
+							src="./img/menu/menu_tee.gif" align="left"><img
+							src="./img/menu/menu_link_local.gif" align="left"><a
+							href="invioFlussiAction.do" style="cursor: pointer;" class="menu">Invio Flussi</a></td>
+					</tr>
+					<tr>
+						<td><img src="./img/menu/menu_bar.gif" align="left"><img
+							src="./img/menu/menu_corner.gif" align="left"><img
+							src="./img/menu/menu_link_local.gif" align="left"><a
+							href="accessoGestioneFlussiAction.do" style="cursor: pointer;"
+							class="menu">Gestione Flussi</a></td>
+					</tr>
+				
+				<tr>
+				    <td style="min-width:350px;">
+					    <img id="cornerMinus" src="./img/menu/menu_tee.gif" align="left" />
+					    <img id="folderOpen" src="./img/menu/menu_folder_open.gif" align="left" />
+					    <span style="vertical-align:middle;">
+					        Verifica Inadempienza 48-bis comma 1-bis
+					    </span>
+					    <span class="tooltip">
+					        <span class="info-icon" tabindex="0">i</span>
+					        <span class="tooltiptext">
+					            <b>Verifica relativa al comma 1-bis dell&rsquo;art. 48-bis D.P.R. n. 602/1973.</b>
+					            <br><br>
+					            Verifica dell&rsquo;eventuale inadempienza del beneficiario di <b>pagamenti a titolo di stipendio, salario o altre indennit&agrave; relative al rapporto di lavoro o di impiego, comprese quelle dovute a causa di licenziamento</b>, di importo superiore a 2.500 euro.
+					        </span>
+					    </span>
+					</td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						href="accessoStipendiAction.do" style="cursor: pointer;" class="menu">Verifica Puntuale</a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						class="menu" href="ricercaRichiesteStipendiAction.do"
+						style="cursor: pointer;">Gestione Richieste</a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_corner.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						class="menu" href="ricercaStampeMockStipendiAction.do"
+						style="cursor: pointer;">Stampe di Riepilogo</a></td>
+				</tr>
+				
+					<tr>
+						<td nowrap="nowrap"><img src="./img/menu/menu_bar.gif"
+							align="left"> <img src="./img/menu/menu_tee.gif"
+							align="left"> <img src="./img/menu/menu_folder_open.gif"
+							align="left"> Verifica Massiva</td>
+					</tr>
+					<tr>
+						<td><img src="./img/menu/menu_bar.gif" align="left"><img
+							src="./img/menu/menu_tee.gif" align="left"><img
+							src="./img/menu/menu_link_local.gif" align="left"><a
+							href="invioFlussiStipendiAction.do" style="cursor: pointer;" class="menu">Invio Flussi</a></td>
+					</tr>
+					<tr>
+						<td><img src="./img/menu/menu_bar.gif" align="left"><img
+							src="./img/menu/menu_corner.gif" align="left"><img
+							src="./img/menu/menu_link_local.gif" align="left"><a
+							href="accessoGestioneFlussiStipendiAction.do" style="cursor: pointer;"
+							class="menu">Gestione Flussi</a></td>
+					</tr>
+				
+				<tr>
+    <td style="min-width:350px;">
+        <img src="./img/menu/menu_tee.gif" align="left" />
+        <img src="./img/menu/menu_folder_open.gif" align="left" />
+        <span style="vertical-align:middle;">
+            Verifica Inadempienza 48-bis comma 1-ter
+        </span>
+        <span class="tooltip">
+            <span class="info-icon" tabindex="0">i</span>
+            <span class="tooltiptext">
+                <b>Verifica relativa al comma 1-ter dell'art. 48-bis D.P.R. n. 602/1973</b>
+                <br><br>
+                Verifica dell'eventuale inadempienza del beneficiario di pagamenti di importo fino a 5.000 Euro, per somme, di cui
+                all'articolo 54 del testo unico delle imposte sui redditi, di cui al decreto del Presidente della Repubblica
+                22 dicembre 1986, n.917, dovute agli esercenti arti e professioni per l'attività professionale dai medesimi
+                svolta anche in favore di persone ammesse al patrocinio a spese dello Stato
+            </span>
+        </span>
+    </td>
+</tr>
+ 
+<tr>
+    <td>
+        <img src="./img/menu/menu_bar.gif" align="left">
+        <img src="./img/menu/menu_tee.gif" align="left">
+        <img src="./img/menu/menu_link_local.gif" align="left">
+        <a href="accessoTerAction.do" style="cursor: pointer;" class="menu">
+            Verifica Puntuale
+        </a>
+    </td>
+</tr>
+
+ 
+<tr>
+    <td>
+        <img src="./img/menu/menu_bar.gif" align="left">
+        <img src="./img/menu/menu_tee.gif" align="left">
+        <img src="./img/menu/menu_link_local.gif" align="left">
+        <a class="menu" href="ricercaRichiesteTerAction.do" style="cursor: pointer;">
+            Gestione Richieste
+        </a>
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <img src="./img/menu/menu_bar.gif" align="left">
+        <img src="./img/menu/menu_corner.gif" align="left">
+        <img src="./img/menu/menu_link_local.gif" align="left">
+        <a class="menu" href="ricercaStampeMockTerAction.do" style="cursor: pointer;">
+            Stampe di Riepilogo
+        </a>
+    </td>
+</tr>
+ 
+
+
+    <tr>
+        <td nowrap="nowrap">
+            <img src="./img/menu/menu_bar.gif" align="left">
+            <img src="./img/menu/menu_tee.gif" align="left">
+            <img src="./img/menu/menu_folder_open.gif" align="left">
+            Verifica Massiva
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <img src="./img/menu/menu_bar.gif" align="left">
+            <img src="./img/menu/menu_tee.gif" align="left">
+            <img src="./img/menu/menu_link_local.gif" align="left">
+            <a href="invioFlussiTerAction.do" style="cursor: pointer;" class="menu">
+                Invio Flussi
+            </a>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <img src="./img/menu/menu_bar.gif" align="left">
+            <img src="./img/menu/menu_corner.gif" align="left">
+            <img src="./img/menu/menu_link_local.gif" align="left">
+            <a href="accessoGestioneFlussiTerAction.do" style="cursor: pointer;" class="menu">
+                Gestione Flussi
+            </a>
+        </td>
+    </tr>
+		
+				<tr>
+					<td><img id="cornerMinus" src="./img/menu/menu_tee.gif"
+						align="left"><img id="folderOpen"
+						src="./img/menu/menu_folder_open.gif" align="left">
+					Cessione credito</td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local2.gif" align="left"><a
+						href="accessoCCAction.do" style="cursor: pointer;" class="menu">Verifica inadempienza </a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local2.gif" align="left"><a
+						class="menu" href="ricercaRichiesteCCAction.do"
+						style="cursor: pointer;">Gestione richieste </a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_bar.gif" align="left"><img
+						src="./img/menu/menu_corner.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						class="menu" href="ricercaStampeMockCCAction.do"
+						style="cursor: pointer;">Stampe di riepilogo </a></td>
+				</tr>
+
+				<tr>
+					<td><img src="./img/menu/menu_corner.gif" align="left"><img
+						id="folderOpen" src="./img/menu/menu_folder_open.gif" align="left">
+					Certificazione credito</td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_spacer.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						href="accessoCertCreditoAction.do" style="cursor: pointer;"
+						class="menu">Verifica inadempienza</a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_spacer.gif" align="left"><img
+						src="./img/menu/menu_tee.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						href="ricercaRichiesteCertCredAction.do" style="cursor: pointer;"
+						class="menu">Gestione richieste </a></td>
+				</tr>
+				<tr>
+					<td><img src="./img/menu/menu_spacer.gif" align="left"><img
+						src="./img/menu/menu_corner.gif" align="left"><img
+						src="./img/menu/menu_link_local.gif" align="left"><a
+						href="ricercaStampeCertCreditoMockAction.do"
+						style="cursor: pointer;" class="menu">Stampe di riepilogo </a></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</form>
+
+
+
+				
+			</td>
+			<td width="78%" valign="top">
+				<table class="table100">
+					<tr>
+						<td>
+							<div style="display:inline;" id="aazone.aaErrors">
+
+
+
+
+
+<!-- @end of zone [aaErrors]@ --></div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<div style="display:inline;" id="aazone.aaBody">	
+
+
+
+
+
+<script type="text/javascript">
+<!--
+	function selezionaTipoSoggetto(obj) {
+		var select = document.getElementById('tps');
+		var value = select.options[select.selectedIndex].value;
+		var url = 'ajaxRicercaMorositaAction.do?metodo=onChangeTipoSoggetto&soggetto.tipoSoggetto='
+				+ value
+		ajaxAnywhere.getAJAX(url);
+
+	}
+
+	function selezionaTipoPagamento(obj) {
+		var select = document.getElementById('tpp');
+		var value = select.options[select.selectedIndex].value;
+		var url = 'ajaxRicercaMorositaAction.do?metodo=onChangeTipoPagamento&soggetto.tipoPagamento='
+				+ value
+		ajaxAnywhere.getAJAX(url);
+
+	}
+
+	//ajaxAnywhere.getAJAX('ajaxRicercaMorositaAction.do?metodo=onChangeTipoSoggetto')
+//-->
+</script>
+
+
+<form name="ricercaMorositaStipendiForm" method="post" action="/MorosiWeb/ricercaMorositaStipendiAction.do">
+	<div class="thCentered">
+		Verifica Soggetto Beneficiario 48-bis comma 1-bis
+	</div>
+	<table width="100%" height="100%" border="0">
+		<tr>
+			<td>Tipo Soggetto *</td>
+			<td>
+					Persona Fisica 
+					<input type="hidden" name="soggetto.tipoSoggetto" value="F">
+				 </td>
+		</tr>
+
+
+		
+		<tr>
+			<td>Codice Fiscale *</td>
+			<td><input type="text" name="soggetto.cf" maxlength="16" value="" onkeypress="keypresstext(event,this)" onblur="hilightelementout(this);onblurtext(this)" onfocus="hilightelementin(this)" style="width: 120px" class="inputField"></td>
+		</tr>
+		<tr>
+			<td>Identificativo Pagamento *</td>
+			<td><input type="text" name="soggetto.protocollo" maxlength="15" value="" onkeypress="keypresstext(event,this)" onblur="hilightelementout(this);onblurtext(this)" onfocus="hilightelementin(this)" style="width: 120px" class="inputField"></td>
+		</tr>
+		<tr>
+			<td>Importo *</td>
+			<td><input type="text" name="soggetto.importo" maxlength="16" size="16" value="" onkeypress="keypressimporto(event,this)" onblur="hilightelementout(this);onblurimporto(this)" onfocus="hilightelementin(this)" style="width: 120px" class="inputFieldAmount"></td>
+		</tr>
+	</table>
+
+	<div class="thCentered">
+		<input type="submit" value="Verifica" onmouseover="this.className='tbuttonOver'" onmouseout="this.className='tbutton'" class="tbutton">
+	</div>
+
+
+	<div style="margin-top: 15px; margin-bottom: 5px; font-style: italic;">
+		Confermo che si sta procedendo con una verifica ai sensi del comma 1-bis dell&rsquo;articolo 48-bis D.P.R. n. 602/1973 riguardante i pagamenti dovuti titolo di stipendio, salario o altre indennit&agrave; relative al rapporto di lavoro o di impiego, comprese quelle dovute a causa di licenziamento, di importo superiore a 2.500 euro (Legge di bilancio 2025).
+		</div>
+
+	<div style="margin-bottom: 15px;">
+		<label for="ackStipendiSalari" style="font-weight: normal;"> <input type="checkbox" name="ackStipendiSalari" value="on" id="ackStipendiSalari"> Accetto
+		</label>
+		<input type="hidden" name="ackStipendiSalari" value="false">
+	</div>
+
+	<div style="text-align: justify;">
+	    <br>
+	    Per le richieste di assistenza è disponibile:
+	    <ul style="margin-bottom: 0; padding-left: 20px;">
+		    <li style="margin-bottom: 12px;">il numero verde <b>800 349 192</b> dal lunedì al venerdì dalle ore 8:30 alle ore 17:00</li>
+		    <li style="margin-bottom: 12px;">l'indirizzo e-mail <b>helpdeskenti@agenziariscossione.gov.it</b>  per le richieste di assistenza sulle funzionalità del servizio</li>
+		    <li>il numero verde <b>800 753 783</b>, dedicato agli utenti del portale Acquisti in rete, per problematiche inerenti alla fase di registrazione al servizio</li>
+		</ul>
+	</div>
+
+</form>
+
+
+<!-- @end of zone [aaBody]@ --></div>
+						</td>
+					</tr>
+					
+				</table>		
+			</td>	
+		</tr>
+	</table>
+	<div>
+<table class="tableMAIN">
+	<tr>
+		<td width="45%">*
+			Campi Obbligatori</td>
+		<td width="45%" style="float: right;">Versione 1.23.2</td>
+	</tr>
+</table>
+
+</div>
+	<textarea style="visibility: hidden;" id="coidceHtml" cols="100" rows="10"></textarea>
+
+</body>
+
+</html>
+

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Morosità Runner</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <h1>Morosità Runner</h1>
+    <span id="statusPill" class="pill idle">Fermo</span>
+  </header>
+  <p class="muted intro">Il simbolo <button class="info" type="button" tabindex="-1" aria-hidden="true">i</button> accanto a ogni passo spiega a cosa serve e come si usa.</p>
+
+  <section>
+    <div class="hd"><h2>1 · Ricetta</h2><button class="info" data-help="ricetta"></button></div>
+    <select id="recipe"></select>
+    <p id="recipeInfo" class="muted"></p>
+    <div class="row">
+      <div class="hd"><button id="btnUpdate" class="ghost">Controlla aggiornamenti</button><button class="info" data-help="aggiornamenti"></button></div>
+      <button id="btnRollback" class="ghost" hidden>Ripristina precedente</button>
+    </div>
+    <p id="updateInfo" class="muted"></p>
+  </section>
+
+  <section id="cogeSection">
+    <div class="hd"><h2>2 · Importa file</h2><button class="info" data-help="coge"></button></div>
+    <div class="hd"><span class="lbl">File COGE (.txt), elenco fornitori (.xlsx) o CSV</span><button class="info" data-help="cogeFile"></button></div>
+    <input type="file" id="importFile" accept=".txt,.csv,.xlsx,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <p id="cogeInfo" class="muted"></p>
+    <div id="cogeMsg" class="alert" hidden></div>
+
+    <div id="cogeWork" hidden>
+
+      <div class="hd"><span class="lbl">Tipologia di verifica (campo H, pos. 65)</span><button class="info" data-help="cogeTipologia"></button></div>
+      <select id="cogeTipologia"></select>
+
+      <div class="hd"><span class="lbl">Tipo di pagamento (colonna 4 del runner)</span><button class="info" data-help="cogePagamento"></button></div>
+      <select id="cogePagamento">
+        <option value="STIPENDIO">STIPENDIO</option>
+        <option value="FATTURA">FATTURA</option>
+      </select>
+
+      <div id="cogeXlsxFields" hidden>
+        <div class="hd"><span class="lbl">Anno e data di creazione del flusso (l'xlsx non li contiene)</span></div>
+        <div class="row">
+          <input type="number" id="cogeAnno" min="2000" max="2100" step="1" inputmode="numeric" class="contatore">
+          <input type="date" id="cogeData">
+        </div>
+      </div>
+
+      <div class="hd"><span class="lbl">Contatore del file IRMEQS</span><button class="info" data-help="cogeContatore"></button></div>
+      <input type="number" id="cogeContatore" min="1" max="9999999999" step="1" inputmode="numeric" class="contatore">
+      <p id="cogeNome" class="muted"></p>
+
+      <div class="hd"><h3>Controllo righe</h3><button class="info" data-help="cogeControlli"></button></div>
+      <div class="hd"><span class="lbl">Selezione</span><button class="info" data-help="cogeSelezione"></button></div>
+      <div class="row">
+        <button id="btnCogeEscludi" class="ghost">Escludi le righe con problemi</button>
+        <button id="btnCogeTutte" class="ghost">Seleziona tutte</button>
+        <button id="btnCogeNessuna" class="ghost">Nessuna</button>
+      </div>
+      <p id="cogeSummary" class="muted"></p>
+      <div id="cogeList" class="cogelist"></div>
+
+      <div class="row actions">
+        <div class="hd"><button id="btnCogeRunner" class="primary">Usa nel runner</button><button class="info" data-help="cogeRunner"></button></div>
+        <div class="hd"><button id="btnCogeIrmeqs">Scarica IRMEQS</button><button class="info" data-help="cogeIrmeqs"></button></div>
+        <div class="hd"><button id="btnCogeScartati">Righe escluse</button><button class="info" data-help="cogeScartati"></button></div>
+      </div>
+      <p id="cogeResult" class="muted pre"></p>
+    </div>
+
+    <details class="incolla">
+      <summary>Oppure incolla le righe</summary>
+      <textarea id="csvText" rows="3" placeholder="0,F,CODICEFISCALE,STIPENDIO,2587,99"></textarea>
+    </details>
+
+    <div class="hd"><h3>Righe pronte per Avvia</h3><button class="info" data-help="csv"></button></div>
+    <p id="csvInfo" class="muted">Nessuna riga pronta.</p>
+    <div id="csvPreview" class="preview"></div>
+    <div class="hd"><label class="inline">Parti dalla riga <input type="number" id="startRow" min="1" value="1"></label><button class="info" data-help="csvPartenza"></button></div>
+  </section>
+
+  <section>
+    <div class="hd"><h2>3 · Esecuzione</h2><button class="info" data-help="esecuzione"></button></div>
+    <p class="muted">Apri nella scheda attiva il form di ricerca giusto, poi:</p>
+    <div class="row">
+      <div class="hd"><button id="btnHealth" class="ghost">Verifica pagina</button><button class="info" data-help="verifica"></button></div>
+      <button id="btnStart" class="primary">▶ Avvia</button>
+    </div>
+    <div class="hd"><span class="lbl">Pausa, Riprendi, Salta riga</span><button class="info" data-help="pausa"></button></div>
+    <div class="row">
+      <button id="btnPause" hidden>⏸ Pausa</button>
+      <button id="btnResume" class="primary" hidden>▶ Riprendi</button>
+      <button id="btnSkip" hidden>Salta riga</button>
+      <button id="btnStop" class="danger" hidden>■ Stop</button>
+    </div>
+    <div id="health" class="health" hidden></div>
+    <div id="alert" class="alert" hidden></div>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="progressText" class="muted"></p>
+    <p id="stats" class="muted"></p>
+    <ol id="log" class="log"></ol>
+    <div class="hd"><span class="lbl">Risultati</span><button class="info" data-help="risultati"></button></div>
+    <div class="row">
+      <button id="btnExport" class="ghost" hidden>Scarica risultati (CSV)</button>
+      <button id="btnClear" class="ghost" hidden>Nuova sessione</button>
+    </div>
+  </section>
+
+  <details>
+    <summary>Impostazioni</summary>
+    <div class="hd"><span class="lbl">URL di index.json delle ricette</span><button class="info" data-help="impostazioni"></button></div>
+    <label class="block">
+      <input type="url" id="indexUrl" placeholder="https://raw.githubusercontent.com/UTENTE/REPO/main/index.json">
+    </label>
+    <button id="btnSaveUrl" class="ghost">Salva</button>
+    <p class="muted">L'estensione controlla ogni 30 minuti. Le ricette sono solo dati firmati: non eseguono codice.</p>
+  </details>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

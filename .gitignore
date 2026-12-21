@@ -1,0 +1,5 @@
+tools/private-key.jwk
+*.jwk
+node_modules/
+.env*
+*.zip
